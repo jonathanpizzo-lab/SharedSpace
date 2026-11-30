@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "851757273605",
+    "project_id": "shared-space-ag6fgp",
+    "storage_bucket": "shared-space-ag6fgp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:851757273605:android:9323b76c3f167109d0026c",
+        "android_client_info": {
+          "package_name": "com.mycompany.sharedspace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP3398BtTtDP9zlC-kNTzXX7dsHsie8zc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:851757273605:android:ae6ddce91b6dee6fd0026c",
+        "android_client_info": {
+          "package_name": "edu.uri.csc305.f26t4"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP3398BtTtDP9zlC-kNTzXX7dsHsie8zc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:851757273605:android:9170ceee89f35ce6d0026c",
+        "android_client_info": {
+          "package_name": "edu.uri.csc305.ft26t4"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP3398BtTtDP9zlC-kNTzXX7dsHsie8zc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
