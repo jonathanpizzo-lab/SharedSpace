@@ -6,4 +6,4 @@ https://docs.google.com/presentation/d/1Cxf9NvDuSrOLabG5Q_aw_HxxTGJhZvx5lw-ybJUv
 
 [US4: Golden Path](https://docs.google.com/presentation/d/1bhiTCfFIXlnE7uwOFhqR8SxjmujhEudqstpo2bmqgm8/edit?usp=sharing)
 
-(add link) US5: …
+[US5: Tasks Page](https://docs.google.com/presentation/d/1ubSlfRV0_HDDprNBr2B-OBshB1nv2KeQP_NiEp1RAPg/edit?usp=sharing)
