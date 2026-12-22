@@ -493,9 +493,14 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                           .secondaryBackground,
                                       suffixIcon: InkWell(
                                         onTap: () async {
-                                          safeSetState(() => _model
-                                                  .passwordLoginVisibility =
-                                              !_model.passwordLoginVisibility);
+                                          await ffTogglePasswordVisibility(
+                                            _model.passwordLoginFocusNode,
+                                            _model.passwordLoginTextController,
+                                            () => safeSetState(() => _model
+                                                    .passwordLoginVisibility =
+                                                !_model
+                                                    .passwordLoginVisibility),
+                                          );
                                         },
                                         focusNode: _model
                                             .passwordLoginPasswordVisibilityFocusNode
@@ -1005,9 +1010,14 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                           .secondaryBackground,
                                       suffixIcon: InkWell(
                                         onTap: () async {
-                                          safeSetState(() => _model
-                                                  .passwordSignUpVisibility =
-                                              !_model.passwordSignUpVisibility);
+                                          await ffTogglePasswordVisibility(
+                                            _model.passwordSignUpFocusNode,
+                                            _model.passwordSignUpTextController,
+                                            () => safeSetState(() => _model
+                                                    .passwordSignUpVisibility =
+                                                !_model
+                                                    .passwordSignUpVisibility),
+                                          );
                                         },
                                         focusNode: _model
                                             .passwordSignUpPasswordVisibilityFocusNode
@@ -1184,9 +1194,14 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                             .secondaryBackground,
                                         suffixIcon: InkWell(
                                           onTap: () async {
-                                            safeSetState(() => _model
-                                                    .reEnterPassVisibility =
-                                                !_model.reEnterPassVisibility);
+                                            await ffTogglePasswordVisibility(
+                                              _model.reEnterPassFocusNode,
+                                              _model.reEnterPassTextController,
+                                              () => safeSetState(() => _model
+                                                      .reEnterPassVisibility =
+                                                  !_model
+                                                      .reEnterPassVisibility),
+                                            );
                                           },
                                           focusNode: _model
                                               .reEnterPassPasswordVisibilityFocusNode

@@ -105,6 +105,11 @@ class UsersRecord extends FirestoreRecord {
   bool get reviewCompleted => _reviewCompleted ?? false;
   bool hasReviewCompleted() => _reviewCompleted != null;
 
+  // "monthly_rent_owed" field.
+  double? _monthlyRentOwed;
+  double get monthlyRentOwed => _monthlyRentOwed ?? 0.0;
+  bool hasMonthlyRentOwed() => _monthlyRentOwed != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -124,6 +129,7 @@ class UsersRecord extends FirestoreRecord {
     _profileSetupSeen = snapshotData['profile_setup_seen'] as bool?;
     _roomRef = snapshotData['room_ref'] as DocumentReference?;
     _reviewCompleted = snapshotData['review_completed'] as bool?;
+    _monthlyRentOwed = castToType<double>(snapshotData['monthly_rent_owed']);
   }
 
   static CollectionReference get collection =>
@@ -177,6 +183,7 @@ Map<String, dynamic> createUsersRecordData({
   bool? profileSetupSeen,
   DocumentReference? roomRef,
   bool? reviewCompleted,
+  double? monthlyRentOwed,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -198,6 +205,7 @@ Map<String, dynamic> createUsersRecordData({
       'profile_setup_seen': profileSetupSeen,
       'room_ref': roomRef,
       'review_completed': reviewCompleted,
+      'monthly_rent_owed': monthlyRentOwed,
     }.withoutNulls,
   );
 
@@ -226,7 +234,8 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.profileCompleted == e2?.profileCompleted &&
         e1?.profileSetupSeen == e2?.profileSetupSeen &&
         e1?.roomRef == e2?.roomRef &&
-        e1?.reviewCompleted == e2?.reviewCompleted;
+        e1?.reviewCompleted == e2?.reviewCompleted &&
+        e1?.monthlyRentOwed == e2?.monthlyRentOwed;
   }
 
   @override
@@ -248,7 +257,8 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.profileCompleted,
         e?.profileSetupSeen,
         e?.roomRef,
-        e?.reviewCompleted
+        e?.reviewCompleted,
+        e?.monthlyRentOwed
       ]);
 
   @override

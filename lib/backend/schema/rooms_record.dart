@@ -41,12 +41,24 @@ class RoomsRecord extends FirestoreRecord {
   DateTime? get createdTime => _createdTime;
   bool hasCreatedTime() => _createdTime != null;
 
+  // "monthly_rent" field.
+  double? _monthlyRent;
+  double get monthlyRent => _monthlyRent ?? 0.0;
+  bool hasMonthlyRent() => _monthlyRent != null;
+
+  // "rent_per_person" field.
+  double? _rentPerPerson;
+  double get rentPerPerson => _rentPerPerson ?? 0.0;
+  bool hasRentPerPerson() => _rentPerPerson != null;
+
   void _initializeFields() {
     _roomName = snapshotData['room_name'] as String?;
     _createdBy = snapshotData['created_by'] as DocumentReference?;
     _members = getDataList(snapshotData['members']);
     _joinCode = snapshotData['join_code'] as String?;
     _createdTime = snapshotData['created_time'] as DateTime?;
+    _monthlyRent = castToType<double>(snapshotData['monthly_rent']);
+    _rentPerPerson = castToType<double>(snapshotData['rent_per_person']);
   }
 
   static CollectionReference get collection =>
@@ -86,6 +98,8 @@ Map<String, dynamic> createRoomsRecordData({
   DocumentReference? createdBy,
   String? joinCode,
   DateTime? createdTime,
+  double? monthlyRent,
+  double? rentPerPerson,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -93,6 +107,8 @@ Map<String, dynamic> createRoomsRecordData({
       'created_by': createdBy,
       'join_code': joinCode,
       'created_time': createdTime,
+      'monthly_rent': monthlyRent,
+      'rent_per_person': rentPerPerson,
     }.withoutNulls,
   );
 
@@ -109,7 +125,9 @@ class RoomsRecordDocumentEquality implements Equality<RoomsRecord> {
         e1?.createdBy == e2?.createdBy &&
         listEquality.equals(e1?.members, e2?.members) &&
         e1?.joinCode == e2?.joinCode &&
-        e1?.createdTime == e2?.createdTime;
+        e1?.createdTime == e2?.createdTime &&
+        e1?.monthlyRent == e2?.monthlyRent &&
+        e1?.rentPerPerson == e2?.rentPerPerson;
   }
 
   @override
@@ -118,7 +136,9 @@ class RoomsRecordDocumentEquality implements Equality<RoomsRecord> {
         e?.createdBy,
         const ListEquality().hash(e?.members),
         e?.joinCode,
-        e?.createdTime
+        e?.createdTime,
+        e?.monthlyRent,
+        e?.rentPerPerson
       ]);
 
   @override
