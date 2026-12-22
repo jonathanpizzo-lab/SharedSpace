@@ -182,7 +182,7 @@ class _CreateTaskSheetWidgetState extends State<CreateTaskSheetWidget> {
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                     filled: true,
-                    fillColor: Color(0xFFF1F5F9),
+                    fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                   ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.manrope(
@@ -282,7 +282,7 @@ class _CreateTaskSheetWidgetState extends State<CreateTaskSheetWidget> {
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                     filled: true,
-                    fillColor: Color(0xFFF1F5F9),
+                    fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                   ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.manrope(
@@ -386,7 +386,8 @@ class _CreateTaskSheetWidgetState extends State<CreateTaskSheetWidget> {
                           color: FlutterFlowTheme.of(context).secondaryText,
                           size: 24.0,
                         ),
-                        fillColor: Color(0xFFF1F5F9),
+                        fillColor:
+                            FlutterFlowTheme.of(context).secondaryBackground,
                         elevation: 2.0,
                         borderColor: Colors.transparent,
                         borderWidth: 0.0,
