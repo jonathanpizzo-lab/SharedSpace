@@ -25,11 +25,17 @@ class MessagesRecord extends FirestoreRecord {
   String get senderName => _senderName ?? '';
   bool hasSenderName() => _senderName != null;
 
+  // "created_at" field.
+  DateTime? _createdAt;
+  DateTime? get createdAt => _createdAt;
+  bool hasCreatedAt() => _createdAt != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
     _message = snapshotData['message'] as String?;
     _senderName = snapshotData['sender_name'] as String?;
+    _createdAt = snapshotData['created_at'] as DateTime?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -73,11 +79,13 @@ class MessagesRecord extends FirestoreRecord {
 Map<String, dynamic> createMessagesRecordData({
   String? message,
   String? senderName,
+  DateTime? createdAt,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'message': message,
       'sender_name': senderName,
+      'created_at': createdAt,
     }.withoutNulls,
   );
 
@@ -89,12 +97,14 @@ class MessagesRecordDocumentEquality implements Equality<MessagesRecord> {
 
   @override
   bool equals(MessagesRecord? e1, MessagesRecord? e2) {
-    return e1?.message == e2?.message && e1?.senderName == e2?.senderName;
+    return e1?.message == e2?.message &&
+        e1?.senderName == e2?.senderName &&
+        e1?.createdAt == e2?.createdAt;
   }
 
   @override
   int hash(MessagesRecord? e) =>
-      const ListEquality().hash([e?.message, e?.senderName]);
+      const ListEquality().hash([e?.message, e?.senderName, e?.createdAt]);
 
   @override
   bool isValidKey(Object? o) => o is MessagesRecord;

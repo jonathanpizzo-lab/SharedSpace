@@ -1,5 +1,6 @@
 import '/components/navigation_bar_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'home_welcome_widget.dart' show HomeWelcomeWidget;
 import 'package:flutter/material.dart';
 

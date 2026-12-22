@@ -155,6 +155,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           path: TasksPageWidget.routePath,
           requireAuth: true,
           builder: (context, params) => TasksPageWidget(),
+        ),
+        FFRoute(
+          name: FinancialsPageWidget.routeName,
+          path: FinancialsPageWidget.routePath,
+          builder: (context, params) => FinancialsPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
