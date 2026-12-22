@@ -274,59 +274,6 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
             hoverColor: Colors.transparent,
             highlightColor: Colors.transparent,
             onTap: () async {
-              logFirebaseEvent('NAVIGATION_BAR_RoommateButton_ON_TAP');
-              logFirebaseEvent('RoommateButton_navigate_to');
-
-              context.pushNamed(FinancialsPageWidget.routeName);
-            },
-            child: Container(
-              width: 70.0,
-              height: 60.0,
-              decoration: BoxDecoration(
-                color: FlutterFlowTheme.of(context).secondaryBackground,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: (FFMainAxisAlignment.center).flutterValue,
-                children: [
-                  Icon(
-                    Icons.attach_money_sharp,
-                    color: widget.selectedPage == 'Financials'
-                        ? FlutterFlowTheme.of(context).primary
-                        : FlutterFlowTheme.of(context).primaryText,
-                    size: 24.0,
-                  ),
-                  Text(
-                    'Financials',
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                          font: GoogleFonts.manrope(
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .bodySmall
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .bodySmall
-                                .fontStyle,
-                          ),
-                          color: widget.selectedPage == 'Financials'
-                              ? FlutterFlowTheme.of(context).primary
-                              : FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
-                          fontWeight:
-                              FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          InkWell(
-            splashColor: Colors.transparent,
-            focusColor: Colors.transparent,
-            hoverColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            onTap: () async {
               logFirebaseEvent('NAVIGATION_BAR_COMP_ProfileButton_ON_TAP');
               if (valueOrDefault<bool>(
                       currentUserDocument?.profileCompleted, false) ==

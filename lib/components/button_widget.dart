@@ -323,8 +323,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                       widget.iconPresent,
                       false,
                     ))
-                      valueOrDefault<Widget>(
-                          widget.icon, const SizedBox.shrink()),
+                      widget.icon!,
                     Text(
                       valueOrDefault<String>(
                         widget.content,
@@ -388,8 +387,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                       widget.iconEndPresent,
                       false,
                     ))
-                      valueOrDefault<Widget>(
-                          widget.iconEnd, const SizedBox.shrink()),
+                      widget.iconEnd!,
                   ].divide(SizedBox(width: 8.0)),
                 ),
               ),

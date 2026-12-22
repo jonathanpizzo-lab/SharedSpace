@@ -6,9 +6,6 @@ import 'package:flutter/material.dart';
 class RoomChatModel extends FlutterFlowModel<RoomChatWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for ListView widget.
-  ScrollController? listViewController;
-  bool listViewStartAtEndApplied = false;
   // State field(s) for message_field widget.
   FocusNode? messageFieldFocusNode;
   TextEditingController? messageFieldTextController;
@@ -18,13 +15,11 @@ class RoomChatModel extends FlutterFlowModel<RoomChatWidget> {
 
   @override
   void initState(BuildContext context) {
-    listViewController = ScrollController();
     navigationBarModel = createModel(context, () => NavigationBarModel());
   }
 
   @override
   void dispose() {
-    listViewController?.dispose();
     messageFieldFocusNode?.dispose();
     messageFieldTextController?.dispose();
 

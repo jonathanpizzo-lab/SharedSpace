@@ -14,5 +14,3 @@ export '/pages/authenticator_check/authenticator_check_widget.dart'
 export '/pages/room_chat/room_chat_widget.dart' show RoomChatWidget;
 export '/pages/review_page/review_page_widget.dart' show ReviewPageWidget;
 export '/pages/tasks_page/tasks_page_widget.dart' show TasksPageWidget;
-export '/pages/financials_page/financials_page_widget.dart'
-    show FinancialsPageWidget;
